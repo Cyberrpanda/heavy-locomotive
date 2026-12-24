@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+.container {
+  width: min(100% - ($gutter * 2), $container-max);
+  margin-inline: auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

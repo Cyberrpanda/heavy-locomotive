@@ -1,0 +1,31 @@
+// Design tokens (reusable across templates; swap palette/type per project)
+$color-brand-primary: #f4f40e;
+$color-brand-accent: #ffd700;
+$color-ink-dark: #141619;
+$color-surface-dark: #23272d;
+$color-surface-light: #ffffff;
+$color-surface-muted: #f4f5f7;
+$color-border-subtle: rgba(20, 22, 25, 0.16);
+
+$font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+$fs-body: 1.6rem;
+$fs-sm: 1.4rem;
+$fs-card: 1.5rem;
+$fs-card-title: 1.9rem;
+$fs-h2: 3.2rem;
+$fs-hero: clamp(2.8rem, 4.5vw, 5.2rem);
+
+$radius-sm: 0.6rem;
+$radius-md: 1.6rem;
+$radius-pill: 999px;
+
+$container-max: 120rem;
+$gutter: 2rem;
+
+$breakpoints: (
+  "sm": 480px,
+  "md": 768px,
+  "tablet": 820px,
+  "lg": 1024px,
+);

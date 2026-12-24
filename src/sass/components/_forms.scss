@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: 100%;
+  max-width: 52rem;
+  padding: 2.4rem;
+  background-color: $color-surface-muted;
+  border-radius: $radius-md;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-weight: 600;
+    font-size: $fs-sm;
+  }
+
+  &__control {
+    height: 4rem;
+    padding: 0 1.2rem;
+    border: 1px solid $color-border-subtle;
+    border-radius: $radius-sm;
+    background-color: $color-surface-light;
+    font-size: $fs-sm;
+  }
+}

@@ -1,27 +1,21 @@
-export default function Compstatus2(){
-    return (
-        <section className="comp-section2">
-            <div className="comp-section2__content">
-               <p>
-                <h3>567M</h3>
-                  Miles Driven
-               </p>
+const OPERATIONS_STATS = [
+  { value: "567M", label: "Miles Driven" },
+  { value: "8k", label: "Loads Delivered" },
+  { value: "10", label: "Terminals" },
+  { value: "15", label: "On-site Locations" },
+];
 
-               <p>
-                <h3>8k</h3>
-                 Loads Delivered
-               </p>
-
-               <p>
-                <h3>10</h3>
-                 Terminals
-               </p>
-
-               <p>
-                <h3>15</h3>
-                 On-site Locations
-               </p>
-            </div>
-        </section>
-    )
+export default function Compstatus2() {
+  return (
+    <section className="comp-section2" aria-label="Operations metrics">
+      <div className="container stats-strip">
+        {OPERATIONS_STATS.map((stat) => (
+          <div key={stat.label}>
+            <span className="stats-strip__value">{stat.value}</span>
+            <span className="stats-strip__label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }

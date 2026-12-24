@@ -1,0 +1,11 @@
+@use "sass:color";
+@use "sass:map";
+@use "variables" as *;
+
+@function bp($key) {
+  @return map.get($breakpoints, $key);
+}
+
+@function surface-tint($color, $amount: 8%) {
+  @return color.adjust($color, $lightness: -$amount);
+}

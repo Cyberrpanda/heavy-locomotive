@@ -1,0 +1,6 @@
+// themes/_industrial.scss
+@use "../abstracts" as *;
+
+[data-theme="industrial"] {
+  --surface-accent: #{$color-brand-primary};
+}

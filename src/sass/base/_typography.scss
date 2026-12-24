@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+.heading-section {
+  font-size: $fs-h2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lead-copy {
+  font-size: clamp(1.7rem, 2.2vw, 2.2rem);
+  line-height: 1.55;
+}

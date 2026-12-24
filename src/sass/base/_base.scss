@@ -1,0 +1,21 @@
+@use "../abstracts" as *;
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: $fs-body;
+  line-height: 1.6;
+  color: $color-ink-dark;
+  background-color: $color-surface-light;
+  overflow-x: hidden;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}

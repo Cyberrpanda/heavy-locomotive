@@ -1,0 +1,23 @@
+@use "sass:color";
+@use "functions" as *;
+
+@mixin respond-below($key) {
+  $max: bp($key);
+  @if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  }
+}
+
+@mixin lift-hover($y: -0.6rem, $scale: 1.02) {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY($y) scale($scale);
+  }
+}
+
+@mixin surface-tint($color, $amount: 8%) {
+  background-color: color.adjust($color, $lightness: -$amount);
+}

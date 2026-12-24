@@ -1,29 +1,26 @@
-export default function About(){
-    return(
-        <section id="about-section" className="about-section">
-           <div className="about-section__content">
-              <h3>About Us</h3>
+import type { CSSProperties } from "react";
+import aboutBg from "../assets/img/group-trucks-parked-row.webp";
 
-              <p>
-                Lorem ipsum dolor sit amet
-                consectetur adipisicing elit.
-                Officia eius fugiat porro deleni
-                ti veniam ratione, vero suscipit. 
-                Placeat inventore libero tempore 
-                rem maxime! Quisquam veritatis 
-                repellendus, minima natus 
-                inventore quasi.
+export default function About() {
+  const sectionStyle = {
+    "--about-img": `url("${aboutBg}")`,
+  } as CSSProperties;
 
-                Lorem ipsum dolor sit amet 
-                consectetur adipisicing elit. 
-                Illo enim deleniti repellat 
-                placeat neque sed a odio, 
-                incidunt rem. Reiciendis 
-                ipsum velit tempora ad rerum 
-                corporis accusantium quas sequi 
-                esse?
-              </p>
-           </div>
-        </section>
-    )
+  return (
+    <section id="about-section" className="about-section" style={sectionStyle}>
+      <div className="container about-section__content">
+        <h2 className="heading-section">About Heavy Locomotive</h2>
+        <p className="lead-copy">
+          Heavy Locomotive supports commercial haulers, contractors, and regional
+          distributors with dependable tractor acquisitions, bay and roadside
+          maintenance, and scheduled corridor freight execution.
+        </p>
+        <p className="lead-copy">
+          Built around practical uptime rather than guesswork, our terminals pair
+          experienced mechanics and dispatchers with transparent fleet readiness
+          across every lane.
+        </p>
+      </div>
+    </section>
+  );
 }

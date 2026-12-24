@@ -1,38 +1,42 @@
-import Delivery from "./delivery";
-import Purchase from "./purchase";
-import Repair from "./repair";
+import { Link } from "react-router-dom";
+import { SERVICE_ITEMS } from "../data/locomotiveCatalog";
+import { useReveal } from "../hooks/useReveal";
 
 export default function Card() {
-    return (
-    <div className="card">
-      <div className="card-container">
-        <div className="cards card-1">
-           <Purchase className="svg"/>
-           <span className="card-header">Purchase</span>
-          <p>            
-             Lorem, ipsum dolor sit amet
-             consectetur adipisicing elit. 
-             Aut repellendus quo dolore? 
-          </p>
-        </div>
+  const { ref, visible } = useReveal<HTMLDivElement>();
 
-        <div className="cards card-2">
-          <Repair className="svg"/>
-          <span className="card-header">Repair
-          </span>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor, laboriosam saepe 
-          </p>
-        </div>
+  return (
+    <div
+      ref={ref}
+      className="service-grid"
+      data-reveal={visible ? "visible" : "hidden"}
+    >
+      {SERVICE_ITEMS.map((item) => (
+        <article className="service-card" key={item.slug}>
+          <div>
+            <div className="service-card__top">
+              <span className="service-card__code">{item.code}</span>
+              <div className="service-card__icon-wrap">
+                <img src={item.icon} alt="" aria-hidden="true" />
+              </div>
+            </div>
+            <h3 className="service-card__title">{item.title}</h3>
+            <p className="service-card__copy">{item.summary}</p>
+            <ul className="service-card__list">
+              {item.deliverables.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="cards card-3">
-          <Delivery className="svg"/>
-          <span className="card-header">Delivery </span>
-          <p>
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellendus atque, ut a odit 
-          </p>
-        </div>
-      </div>
+          <div className="service-card__footer">
+            <span>{item.sla}</span>
+            <Link to={`/services/${item.slug}`} className="btn btn--yellow">
+              Explore
+            </Link>
+          </div>
+        </article>
+      ))}
     </div>
-    )
+  );
 }
