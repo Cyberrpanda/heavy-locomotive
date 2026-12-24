@@ -7,6 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.2rem;
   min-height: 10.4rem;
   padding: 1rem 2.8rem;
   background-color: $color-brand-primary;
@@ -16,6 +17,7 @@
     display: flex;
     align-items: center;
     gap: 1.4rem;
+    min-width: 0;
     text-decoration: none;
     color: $color-ink-dark;
     flex-shrink: 0;
@@ -24,13 +26,9 @@
   &__logo {
     height: 8.2rem;
     width: auto;
+    max-width: 100%;
     object-fit: contain;
-  }
-
-  &__brand-meta {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
+    display: block;
   }
 
   &__brand-name {
@@ -38,23 +36,27 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  &__slogan {
-    font-size: 1.25rem;
-    font-weight: 600;
-    opacity: 0.85;
+  @include respond-below("lg") {
+    padding: 0.8rem 1.6rem;
+    min-height: 8rem;
+
+    &__brand-name {
+      display: none;
+    }
+
+    &__logo {
+      height: 6.2rem;
+    }
   }
 
   @include respond-below("sm") {
-    padding: 0.8rem 1.6rem;
+    padding: 0.8rem 1.2rem;
 
     &__logo {
-      height: 6.4rem;
-    }
-
-    &__slogan {
-      display: none;
+      height: 5.4rem;
     }
   }
 }

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { FaBars, FaTimes } from "react-icons/fa";
 import navLogo from "../assets/logos/webdesignlogo2-removebg-preview.png";
-import { BRAND_SLOGAN } from "../data/locomotiveCatalog";
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement | null>(null);
@@ -17,10 +16,7 @@ export default function Navbar() {
       <nav ref={navRef} className={`navbar ${navIsOpen ? "open" : ""}`} aria-label="Primary">
         <Link to="/" onClick={closeNavbar} className="head__logo-box">
           <img src={navLogo} alt="Heavy Locomotive" className="head__logo" />
-          <span className="head__brand-meta">
-            <span className="head__brand-name">Heavy Locomotive</span>
-            <span className="head__slogan">{BRAND_SLOGAN}</span>
-          </span>
+          <span className="head__brand-name">Heavy Locomotive</span>
         </Link>
 
         <ul className="navbar__list">
