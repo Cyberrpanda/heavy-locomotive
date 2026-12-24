@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import careerBannerImg from "../assets/img/mikolaj-felinski-r1poXNhANx4-unsplash.webp";
+import careerBannerImg from "../assets/img/768(3).webp";
 import { CAREER_ITEMS } from "../data/locomotiveCatalog";
 
 export default function CareerDetailPage() {
@@ -72,7 +72,7 @@ export default function CareerDetailPage() {
                 <label htmlFor="applicant-notes" className="form__label">
                   Experience Summary
                 </label>
-                <input id="applicant-notes" type="text" className="form__control" required />
+                <textarea id="applicant-notes" className="form__control" required></textarea>
               </div>
               <button type="submit" className="btn btn--success">
                 {applied ? "Application Submitted" : "Submit Application"}

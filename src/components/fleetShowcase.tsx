@@ -21,7 +21,7 @@ export default function FleetShowcase() {
           {FLEET_UNITS.map((unit) => (
             <article className="fleet-card" key={unit.slug}>
               <div className="fleet-card__media">
-                <img src={unit.photo} alt={unit.name} loading="lazy" />
+                <img src={unit.photo} alt={unit.alt} loading="lazy" />
               </div>
               <div className="fleet-card__body">
                 <div className="fleet-card__meta">

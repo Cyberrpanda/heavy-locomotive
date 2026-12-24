@@ -1,9 +1,19 @@
-import cargoImg from "../assets/img/blank-cargo-truck-road.jpg";
-import logisticsImg from "../assets/img/transport-logistics-concept.jpg";
-import team1 from "../assets/img/man-working-as-truck-driver.jpg";
-import team2 from "../assets/img/medium-shot-female-economist-working-office.jpg";
-import team3 from "../assets/img/medium-shot-man-wearing-helmet.jpg";
-import team4 from "../assets/img/young-worker-checks-wheel-truck-malfunction-service-work.jpg";
+import cargoImg from "../assets/img/blank-cargo-truck-road.webp";
+import logisticsImg from "../assets/img/1200 (5).webp";
+import tankerImg from "../assets/img/fueltankers.webp";
+import reeferImg from "../assets/img/frozengoods.webp";
+import highwayTrailersImg from "../assets/img/trailer-trucks-driving-road-surrounded-by-beautiful-green-trees.webp";
+import bulkFleetImg from "../assets/img/group-trucks-parked-line-truck-stop.webp";
+import yardRowImg from "../assets/img/480 (6).webp";
+import purchaseImg from "../assets/img/purchase.webp";
+import bayDoorsImg from "../assets/img/slide1.webp";
+import highwayHeroImg from "../assets/img/slide2.webp";
+import portFeatureImg from "../assets/img/feature.webp";
+
+import team1 from "../assets/img/1200 (7).webp";
+import team2 from "../assets/img/1200.webp";
+import team3 from "../assets/img/1200 (8).webp";
+import team4 from "../assets/img/1200 (4).webp";
 
 import cementSvg from "../assets/icons/noun-cement-truck-7138166.svg";
 import dumpSvg from "../assets/icons/noun-dump-trucks-2817498.svg";
@@ -22,6 +32,8 @@ export interface ServiceItem {
   deliverables: string[];
   sla: string;
   icon: string;
+  photo: string;
+  alt: string;
 }
 
 export interface CareerItem {
@@ -45,6 +57,7 @@ export interface FleetUnit {
   spec: string;
   icon: string;
   photo: string;
+  alt: string;
 }
 
 export const BRAND_SLOGAN = "Heavy Haul. Zero Guesswork.";
@@ -62,6 +75,8 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     ],
     sla: "48h dossier turnaround",
     icon: handshakeSvg,
+    photo: purchaseImg,
+    alt: "Representatives finalizing a commercial fleet acquisition agreement",
   },
   {
     slug: "repair",
@@ -75,6 +90,8 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     ],
     sla: "24/7 corridor dispatch",
     icon: repairSvg,
+    photo: logisticsImg,
+    alt: "Commercial tractor staged at depot bay for diagnostics and repair",
   },
   {
     slug: "delivery",
@@ -88,6 +105,8 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     ],
     sla: "99.2% on-time target",
     icon: deliverySvg,
+    photo: bayDoorsImg,
+    alt: "Open trailer loading bays prepared for corridor dispatch",
   },
 ];
 
@@ -156,24 +175,26 @@ export const CAREER_ITEMS: CareerItem[] = [
 
 export const FLEET_UNITS: FleetUnit[] = [
   {
-    slug: "cement-mixers",
-    name: "Cement Mixers",
-    category: "Ready-Mix",
+    slug: "reefer-container",
+    name: "Reefer & Container Units",
+    category: "Temperature-Controlled",
     rateLabel: "From $420 / day",
-    payload: "10–12 m³ drum",
-    spec: "High-torque drum haulage for pour schedules.",
+    payload: "40 ft insulated",
+    spec: "Containerized and chilled freight transport for strict thermal windows.",
     icon: cementSvg,
-    photo: logisticsImg,
+    photo: reeferImg,
+    alt: "Refrigerated container truck on commercial route",
   },
   {
-    slug: "dump-trucks",
-    name: "Dump Trucks",
-    category: "Earthworks",
+    slug: "cargo-haulers",
+    name: "Regional Cargo Trucks",
+    category: "General Freight",
     rateLabel: "From $360 / day",
     payload: "30–40 ton",
-    spec: "Reinforced tippers for quarry and civil sites.",
+    spec: "Versatile enclosed chassis for civil and industrial supply lanes.",
     icon: dumpSvg,
     photo: cargoImg,
+    alt: "White cargo truck driving along open highway",
   },
   {
     slug: "tankers",
@@ -183,26 +204,40 @@ export const FLEET_UNITS: FleetUnit[] = [
     payload: "38,000 L",
     spec: "Baffled fuel and industrial liquid transport.",
     icon: tankerSvg,
-    photo: cargoImg,
+    photo: tankerImg,
+    alt: "Bulk fuel tanker truck on highway",
   },
   {
-    slug: "mobile-service",
-    name: "Mobile Service Units",
-    category: "Field Support",
-    rateLabel: "From $290 / callout",
-    payload: "On-site rig",
-    spec: "Compressor, welding, and diagnostic support.",
+    slug: "linehaul-trailers",
+    name: "Linehaul Trailer Rigs",
+    category: "Corridor Support",
+    rateLabel: "From $290 / day",
+    payload: "Long-haul spec",
+    spec: "Highway-ready trailer combinations for multi-corridor routes.",
     icon: serviceSvg,
-    photo: logisticsImg,
+    photo: highwayTrailersImg,
+    alt: "Trailer trucks driving along tree-lined highway",
   },
   {
-    slug: "fire-industrial",
-    name: "Fire & Site Chassis",
-    category: "Specialty",
+    slug: "bulk-fleet-charter",
+    name: "Multi-Unit Yard Charter",
+    category: "Fleet Lease",
     rateLabel: "Custom contract",
-    payload: "Industrial spec",
-    spec: "High-readiness perimeter and plant units.",
+    payload: "5–25 units",
+    spec: "Staged truck-stop reserve units for peak project mobilization.",
     icon: fireSvg,
-    photo: logisticsImg,
+    photo: bulkFleetImg,
+    alt: "Line of commercial trucks parked at terminal staging area",
   },
 ];
+
+export const PAGE_MEDIA = {
+  servicesHero: highwayHeroImg,
+  fleetFallbackBanner: yardRowImg,
+  portIntegrationFeature: portFeatureImg,
+  logisticsResponsive: {
+    mobile: "../assets/img/480 (5).webp",
+    tablet: "../assets/img/768 (5).webp",
+    desktop: logisticsImg,
+  },
+};

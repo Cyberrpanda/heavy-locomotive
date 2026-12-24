@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FLEET_UNITS } from "../data/locomotiveCatalog";
+import { FLEET_UNITS } from "../data/locomotiveCatalog.ts";
+import { useLocation } from "react-router-dom";
 
 export default function FleetOrderPage() {
   const { slug } = useParams();

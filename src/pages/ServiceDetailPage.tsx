@@ -1,29 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
-import serviceBannerImg from "../assets/img/transport-logistics-concept.jpg";
-import serviceSideImg from "../assets/img/blank-cargo-truck-road.jpg";
-import { SERVICE_ITEMS } from "../data/locomotiveCatalog";
-
-const SERVICE_MEDIA_BY_SLUG: Record<string, { src: string; alt: string }> = {
-  purchase: {
-    src: serviceSideImg,
-    alt: "Commercial cargo truck on highway prepared for acquisition handoff",
-  },
-  repair: {
-    src: serviceBannerImg,
-    alt: "Logistics fleet operations and heavy maintenance coordination",
-  },
-  delivery: {
-    src: serviceSideImg,
-    alt: "Linehaul unit staged for scheduled corridor freight delivery",
-  },
-};
+import { PAGE_MEDIA, SERVICE_ITEMS } from "../data/locomotiveCatalog";
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const active = SERVICE_ITEMS.find((s) => s.slug === slug);
   const bannerStyle = {
-    "--page-hero-img": `url("${serviceBannerImg}")`,
+    "--page-hero-img": `url("${PAGE_MEDIA.servicesHero}")`,
   } as CSSProperties;
 
   return (
@@ -51,16 +34,7 @@ export default function ServiceDetailPage() {
         {active ? (
           <div className="detail-split">
             <div className="detail-split__media">
-              <img
-                src={(SERVICE_MEDIA_BY_SLUG[active.slug] ?? {
-                  src: serviceSideImg,
-                  alt: active.title,
-                }).src}
-                alt={(SERVICE_MEDIA_BY_SLUG[active.slug] ?? {
-                  src: serviceSideImg,
-                  alt: active.title,
-                }).alt}
-              />
+              <img src={active.photo} alt={active.alt} />
             </div>
 
             <div className="detail-split__panel">
@@ -81,7 +55,7 @@ export default function ServiceDetailPage() {
                 <Link to="/signup" className="btn btn--yellow">
                   Request Service Account
                 </Link>
-                <Link to="/fleet/cement-mixers/order" className="btn">
+                <Link to="/fleet/reefer-container/order" className="btn">
                   Configure Fleet Order
                 </Link>
               </div>
@@ -89,33 +63,27 @@ export default function ServiceDetailPage() {
           </div>
         ) : (
           <div className="service-grid">
-            {SERVICE_ITEMS.map((item) => {
-              const media = SERVICE_MEDIA_BY_SLUG[item.slug] ?? {
-                src: serviceSideImg,
-                alt: item.title,
-              };
-              return (
-                <article className="service-card service-card--rich" key={item.slug}>
-                  <div className="service-card__cover">
-                    <img src={media.src} alt={media.alt} loading="lazy" />
+            {SERVICE_ITEMS.map((item) => (
+              <article className="service-card service-card--rich" key={item.slug}>
+                <div className="service-card__cover">
+                  <img src={item.photo} alt={item.alt} loading="lazy" />
+                </div>
+                <div className="service-card__top">
+                  <span className="service-card__code">{item.code}</span>
+                  <div className="service-card__icon-wrap">
+                    <img src={item.icon} alt="" aria-hidden="true" />
                   </div>
-                  <div className="service-card__top">
-                    <span className="service-card__code">{item.code}</span>
-                    <div className="service-card__icon-wrap">
-                      <img src={item.icon} alt="" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h2 className="service-card__title">{item.title}</h2>
-                  <p>{item.summary}</p>
-                  <div className="service-card__footer">
-                    <span>{item.sla}</span>
-                    <Link to={`/services/${item.slug}`} className="btn btn--yellow">
-                      Open Spec
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+                </div>
+                <h2 className="service-card__title">{item.title}</h2>
+                <p>{item.summary}</p>
+                <div className="service-card__footer">
+                  <span>{item.sla}</span>
+                  <Link to={`/services/${item.slug}`} className="btn btn--yellow">
+                    Open Spec
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>
